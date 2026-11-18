@@ -57,6 +57,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 .les .uur{font-weight:600;font-size:13px;color:var(--muted);margin-left:4px}
 .les .d{color:var(--muted);font-size:14px;margin-top:3px}
 .les.weg{opacity:.55} .les.weg .w{text-decoration:line-through}
+.les.heeft{cursor:pointer}
+.inf{margin-top:7px;font-size:14px;line-height:1.4;background:var(--cb);border-radius:10px;padding:7px 10px}
+.inf b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-top:4px}
+.inf b:first-child{margin-top:0}
+.inf .tx{white-space:pre-wrap;word-break:break-word}
+.inf a{color:var(--c);font-weight:700}
+.les:not(.open) .inf .tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.inf .infmeer{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.les.open .inf .infmeer{display:none}
 .les.nu{border-color:var(--c);box-shadow:0 0 0 3px var(--cb)}
 .wijz{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:700;color:var(--warn);background:var(--warnb);border-radius:6px;padding:2px 7px}
 .leeg{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
@@ -176,12 +185,50 @@ async function rooster(x, van){
       if(!data.length) throw e;
     }
   }
+  const eigen = IK && String(x.code) === String(IK.code) && x.soort === IK.soort;
+  const info = eigen ? await mijnInfo(start, eind, van).catch(e=>{ if(e.message === "koppeling") throw e; return {}; }) : {};
   const uit = {};
   for(const a of data.sort((p,q)=>p.start-q.start)){
     const s = new Date(a.start*1000), e = new Date(a.end*1000), k = iso(s);
     (uit[k] = uit[k] || []).push({start: hm(s), eind: hm(e), s: a.start, e: a.end, uur: a.startTimeSlotName || "",
       vak: (a.subjects||[]).join(", "), groep: (a.groups||[]).join(", "), lokaal: (a.locations||[]).join(", "),
-      docent: (a.teachers||[]).join(", "), vervalt: !!a.cancelled, wijziging: a.changeDescription || ""});
+      docent: (a.teachers||[]).join(", "), vervalt: !!a.cancelled, wijziging: a.changeDescription || "",
+      info: (info[a.start+"-"+a.end] || []).filter(i=>!(i.veld === "changeDescription" && i.tekst === a.changeDescription))});
+  }
+  return uit;
+}
+// Bij je eigen rooster ook de informatie die Zermelo laat zien als je op een les klikt (opmerking, roosterinformatie…).
+// Zermelo geeft die alleen bij je eigen afspraken; niet elke school geeft elk veld vrij, dus we proberen het rustig.
+const INFO_VELDEN = [["remark","Opmerking"],["schedulerRemark","Roosterinformatie"],["additionalInformation","Aanvullende informatie"],
+  ["content","Inhoud"],["changeDescription","Wijziging"],["onlineLocationUrl","Online"],["expectedStudentCount","Verwacht aantal leerlingen"]];
+const GEEN_INFO = new Set("id appointmentInstance start end startTimeSlot endTimeSlot startTimeSlotName endTimeSlotName subjects teachers groups groupsInDepartments locations locationsOfBranch type appointmentType cancelled valid hidden modified moved new created lastModified branch branchOfSchool teacherChanged groupChanged locationChanged timeChanged base students optional online plannedAttendance studentEnrollment attendanceOverruled allowedStudentActions availableSpace capacity creator lastChangeDescription actions status choosableInDepartments choosableInDepartmentCodes extraStudentSource isOnline isPublic subjectsInDepartments cancelledReason existsInSchedule plannedLessonIds".split(" "));
+function infoUit(a){
+  const uit = [], gezien = new Set();
+  for(const [v, naam] of INFO_VELDEN){ const t = a[v]; if(t === undefined || t === null || t === "" || t === 0) continue; gezien.add(v); uit.push({veld:v, naam, tekst:String(t).trim()}); }
+  for(const [v, t] of Object.entries(a)){ if(gezien.has(v) || GEEN_INFO.has(v) || typeof t !== "string" || !t.trim()) continue; uit.push({veld:v, naam:v, tekst:t.trim()}); }
+  return uit.filter((x,i)=>uit.findIndex(y=>y.tekst===x.tekst) === i);
+}
+async function mijnInfo(start, eind, van){
+  let ok = opslag.lees("infovelden", null), data = [];
+  const basisV = "start,end,subjects,groups", f = v => ({user:"~me", start, end:eind, valid:"true", fields: basisV + "," + v});
+  if(!ok){
+    try{ data = await zget("appointments", f(INFO_VELDEN.map(x=>x[0]).join(","))); ok = INFO_VELDEN.map(x=>x[0]); }
+    catch(e){ if(e.message === "koppeling") throw e; ok = [];
+      for(const [v] of INFO_VELDEN){ try{ await zget("appointments", {...f(v), end: start + 86400}); ok.push(v); }catch(e2){ if(e2.message === "koppeling") throw e2; } } }
+    opslag.zet("infovelden", ok);
+  }
+  if(!data.length && ok.length){
+    try{ data = await zget("appointments", f(ok.join(","))); }
+    catch(e){ if(e.message === "koppeling") throw e; for(const v of ok){ try{ data = data.concat(await zget("appointments", f(v))); }catch(e2){} } }
+  }
+  const uit = {};
+  const zet = a => { if(!a.start) return; const k = a.start+"-"+a.end, l = uit[k] = uit[k] || []; infoUit(a).forEach(x=>{ if(!l.some(y=>y.tekst===x.tekst)) l.push(x); }); };
+  data.forEach(zet);
+  // het weekrooster (zoals de Zermelo-app) geeft soms meer
+  if(IK && !opslag.lees("geenlive", false)){
+    try{ const b = await zget("liveschedule", {[IK.soort === "leerling" ? "student" : "teacher"]: IK.code, week: isoWeek(new Date(van))});
+      b.flatMap(z=>z.appointments||[]).filter(a=>a.start >= start && a.start < eind).forEach(zet); }
+    catch(e){ if(e.message === "koppeling") throw e; opslag.zet("geenlive", true); }
   }
   return uit;
 }
@@ -280,7 +327,7 @@ function tekenLijst(){
     : st.q.trim().length >= 2 && LIJSTEN ? `<div class="leeg" style="margin-top:10px">Niets gevonden</div>` : "";
 }
 async function ververs(){ LIJSTEN = null; teken(); try{ await lijsten(true); }catch(e){ return fout(e); } teken(); }
-function ontkoppel(){ opslag.weg("koppeling"); opslag.weg("lijsten"); opslag.weg("ik"); opslag.weg("mijnklassen"); IK = null; st.mijnKlassen = []; K = null; LIJSTEN = null; setup(); }
+function ontkoppel(){ opslag.weg("koppeling"); opslag.weg("lijsten"); opslag.weg("ik"); opslag.weg("mijnklassen"); opslag.weg("infovelden"); opslag.weg("geenlive"); IK = null; st.mijnKlassen = []; K = null; LIJSTEN = null; setup(); }
 function toon(x){ st.sel = x; st.van = maandag(new Date()); const n = new Date(); st.dag = (n.getDay()===0||n.getDay()===6) ? 0 : n.getDay()-1; laad(); }
 async function laad(){
   st.rooster = null; st.fout = ""; tekenRooster();
@@ -306,10 +353,16 @@ function tekenRooster(){
     ${lessen === null ? `<div class="leeg">Laden…</div>` : !lessen.length ? (st.fout ? "" : `<div class="leeg">Geen lessen op ${DAG[dag.getDay()]} ${dag.getDate()}</div>`) :
       ordenen(x, lessen).map(l=>l.keuze ? keuzeHtml(l, nu) : lesHtml(l, nu)).join("")}`;
 }
+function infTekst(x){
+  if(x.veld === "onlineLocationUrl" || /^https?:\/\/\S+$/.test(x.tekst)) return `<a href="${esc(x.tekst)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open de online les</a>`;
+  return esc(x.tekst).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" onclick="event.stopPropagation()">$1</a>');
+}
 function lesHtml(l, nu){
-  return `<div class="les ${l.vervalt?"weg":""} ${l.s<=nu&&nu<l.e?"nu":""}"><div class="t">${esc(l.start)}<small>${esc(l.eind)}</small></div>
+  const inf = l.info || [];
+  return `<div class="les ${l.vervalt?"weg":""} ${l.s<=nu&&nu<l.e?"nu":""} ${inf.length?"heeft":""}" ${inf.length?`onclick="this.classList.toggle('open')"`:""}><div class="t">${esc(l.start)}<small>${esc(l.eind)}</small></div>
     <div><div class="w">${esc(l.vak.toUpperCase())} ${esc(l.groep)}${l.uur?` <span class="uur">${esc(l.uur)}e uur</span>`:""}</div><div class="d">${[l.lokaal, l.docent].filter(Boolean).map(esc).join(" · ")}</div>
-    ${l.vervalt?`<span class="wijz">vervalt</span>`:l.wijziging?`<span class="wijz">${esc(l.wijziging)}</span>`:""}</div></div>`;
+    ${l.vervalt?`<span class="wijz">vervalt</span>`:l.wijziging?`<span class="wijz">${esc(l.wijziging)}</span>`:""}
+    ${inf.length?`<div class="inf">${inf.map(x=>`<b>${esc(x.naam)}</b><div class="tx">${infTekst(x)}</div>`).join("")}${inf.some(x=>x.tekst.length>80)?`<span class="infmeer">Tik voor alles</span>`:""}</div>`:""}</div></div>`;
 }
 // Klasrooster: lessen waar maar een deel van de klas heen gaat (keuzelessen) op hetzelfde tijdstip
 // samen in één blok, in plaats van alle mogelijkheden los onder elkaar.
