@@ -7,17 +7,45 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rooster">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#2F6FE4">
+<meta name="theme-color" content="#842E75">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
 <title>Rooster</title>
 <style>
-:root{--c:#2F6FE4;--cb:#E8F0FD;--ink:#1d2433;--muted:#6b7385;--line:#E3E7EF;--soft:#F4F6FA;--card:#fff;--err:#B83430;--errb:#F7E3E2;--warn:#9A6100;--warnb:#F8EDD8}
-@media (prefers-color-scheme: dark){:root{--c:#6A9BFF;--cb:#1E2B45;--ink:#E8ECF4;--muted:#98A1B3;--line:#2A3242;--soft:#11151C;--card:#1A1F29;--err:#FF9C95;--errb:#3A1F1E;--warn:#F2C26B;--warnb:#3A2E17;color-scheme:dark}}
+:root{--c:#842E75;--cb:#F4E8F1;--band:#842E75;--petrol:#489BA9;--ink:#1d2433;--muted:#6b7385;--line:#E6E3DE;--soft:#F4F4F2;--card:#fff;--err:#B83430;--errb:#F7E3E2;--warn:#9A6100;--warnb:#F8EDD8;--ok:#3f6b38;--okb:#e8f1e6;--oranje:#c94f22;--oranjeb:#fff1ea}
+@media (prefers-color-scheme: dark){:root{--c:#D9A3CC;--cb:#3A2235;--band:#5E2154;--petrol:#3E8794;--ink:#EDE9EC;--muted:#A79FA6;--line:#363036;--soft:#141214;--card:#1F1B1F;--err:#FF9C95;--errb:#3A1F1E;--warn:#F2C26B;--warnb:#3A2E17;--ok:#A8D49F;--okb:#22331F;--oranje:#FFB08C;--oranjeb:#3A261C;color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--soft);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-body{padding:calc(env(safe-area-inset-top) + 12px) max(14px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 28px) max(14px, env(safe-area-inset-left))}
+html,body{margin:0;background:var(--soft);color:var(--ink);font-family:"Museo Sans","Atkinson Hyperlegible Next",-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 12px) max(14px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 90px) max(14px, env(safe-area-inset-left))}
+/* huisstijl: paarse kop met petrol streep, tabbalk onderin */
+.kopbalk{position:relative;background:var(--band);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 20px 30px;margin:calc(-12px - env(safe-area-inset-top)) -14px 14px;border-radius:0 0 0 46px;overflow:hidden}
+.kopbalk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--petrol)}
+.kopbalk img{height:22px;display:block;margin-bottom:10px}
+.kopbalk h1{margin:0;font-size:27px;color:#fff}.kopbalk .sub{font-size:14.5px;opacity:.88;margin-top:2px}
+.kopbalk .klein{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}
+.tabbalk{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(env(safe-area-inset-bottom) + 6px)}
+.tabbalk button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--muted);padding:4px 0}
+.tabbalk button i{font-style:normal;font-size:21px;line-height:1}.tabbalk button.on{color:var(--c)}
+.antw{background:var(--card);border:2px solid var(--c);border-radius:18px;padding:14px 16px;margin:0 0 12px;display:flex;gap:14px;align-items:center}
+.antw .getal{background:var(--c);color:var(--card);border-radius:12px;padding:8px 12px;font-size:24px;font-weight:800;line-height:1;flex:none}
+.antw .z{font-size:18px;font-weight:700;line-height:1.3}.antw .z small{display:block;font-size:14.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.kaart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.kaart h3{margin:0 0 8px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.bez{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.kaart .bez:first-of-type{border-top:0}
+.ava{width:44px;height:44px;border-radius:50%;background:var(--cb);color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;text-transform:uppercase}
+.ava.bezig{background:var(--petrol);color:#fff}
+.bez .n{font-weight:800;font-size:16.5px}.bez .w{font-size:14.5px;margin-top:1px}.bez .w small{color:var(--muted)}
+.bez .klein.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.vlag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;vertical-align:1px}
+.vlag.nieuw{background:var(--oranjeb);color:var(--oranje)}.vlag.ok{background:var(--okb);color:var(--ok)}
+.zacht{color:var(--muted);font-size:14.5px;line-height:1.45}.groot{font-size:19px;font-weight:800;line-height:1.3}
+.knopzacht{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-weight:700;font-size:15px;margin-top:8px}
+.kans{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.kans:first-child{border-top:0}.kans b{min-width:96px}
+.namen{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.namen button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;font-size:15px}
+.doc{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;margin:4px 4px 0 0;font-size:13.5px;font-weight:700;background:var(--card)}
 h1{font-size:28px;margin:4px 2px 12px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 h1 .ik{margin-left:auto}
 input{font:inherit;font-size:17px;width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);outline:none}
@@ -94,7 +122,10 @@ const opslag = {
 };
 let K = opslag.lees("koppeling", null);       // {school, token}
 let IK = opslag.lees("ik", null);             // wie 'Mijn rooster' is: {soort, code, naam}, de eerste keer zelf gekozen
-const st = {q:"", res:[], sel:null, van:null, dag:0, rooster:null, fout:"", favs: opslag.lees("favorieten", []), mijnKlassen: opslag.lees("mijnklassen", []), kiesIk:false, ikQ:"", ikRes:[]};
+const st = {q:"", res:[], sel:null, van:null, dag:0, rooster:null, fout:"", favs: opslag.lees("favorieten", []), mijnKlassen: opslag.lees("mijnklassen", []), kiesIk:false, ikQ:"", ikRes:[],
+  tab: opslag.lees("tab", "nu"), terug:null, nu:null, nuBezig:false, kansen:{}, bzOpen:null, mkQ:"", mkLln:null};
+let MK = opslag.lees("mentorklas", null);     // je mentorklas: {code, naam, extra}, zelf gekozen
+let LB = opslag.lees("lesbezoek", []);        // collega's die je in de les wilt bezoeken: [{code, naam, bezocht:[datums]}]
 
 // ---------------------------------------------------------------- Zermelo
 const basis = () => `https://${K.school}.zportal.nl/api/v3`;
@@ -238,6 +269,136 @@ const hm = d => `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 function maandag(d){ const m = new Date(d); m.setHours(12,0,0,0); const wd = (m.getDay()+6)%7; m.setDate(m.getDate()-wd+(wd>=5?7:0)); m.setHours(0,0,0,0); return m; }
 
+// ---------------------------------------------------------------- tabbladen en kop
+const TABS = [["nu","◉","Nu"],["rooster","◷","Rooster"],["mentor","★","Mentorklas"],["bezoek","👥","Lesbezoek"]];
+function tabbalk(){ return `<nav class="tabbalk">${TABS.map(([k,i,n])=>`<button class="${st.tab===k?"on":""}" onclick="naarTab('${k}')"><i>${i}</i>${n}</button>`).join("")}</nav>`; }
+function kop(titel, sub, extra){ return `<div class="kopbalk"><img src="jel-logo-h-wit.png" alt="" onerror="this.remove()"><h1>${esc(titel)}${extra||""}</h1>${sub?`<div class="sub">${sub}</div>`:""}</div>`; }
+function naarTab(t){ st.tab = t; opslag.zet("tab", t); st.sel = null; st.terug = null; st.fout = ""; window.scrollTo(0,0);
+  if(t === "mentor" && MK) return toon(mkX()); if(t === "nu") st.nu = null; teken(); }
+const mkX = () => ({soort:"klas", code:MK.code, naam:MK.naam, extra:MK.extra});
+// roosters even onthouden: Nu en Lesbezoek vragen veel roosters op
+const RC = {};
+async function weekRooster(x, van){ const k = x.soort+"|"+x.code+"|"+iso(van);
+  if(RC[k] && Date.now() - RC[k].t < 5*60e3) return RC[k].d;
+  const d = await rooster(x, van); RC[k] = {t: Date.now(), d}; return d; }
+const echt = ls => (ls||[]).filter(l=>!l.vervalt);
+const isLes = l => !l.vervalt && l.groep;
+const lesTxt = l => l ? `${(l.vak||"").toUpperCase()} ${l.groep||""}`.trim() + (l.lokaal ? " · " + l.lokaal : "") : "";
+const MAAND = ["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
+const DAGLANG = ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
+
+// ---------------------------------------------------------------- Nu: jouw les of tussenuur, bij wie je langs kunt, je mentorklas
+async function laadNu(){
+  if(st.nuBezig) return; st.nuBezig = true;
+  try{
+    const nu = new Date(), van = maandag(nu), vd = iso(nu), t = Date.now()/1000;
+    const mijn = IK ? echt((await weekRooster(IK, van))[vd]) : [];
+    const bezig = mijn.find(l=>l.s<=t && t<l.e), volgende = mijn.find(l=>l.s>t);
+    let vrij = null;
+    if(!bezig && volgende) vrij = [t, volgende.s];
+    else for(let i=0;i<mijn.length-1;i++){ if(mijn[i].e >= t && mijn[i+1].s - mijn[i].e >= 20*60){ vrij = [mijn[i].e, mijn[i+1].s]; break; } }
+    const bezoek = await Promise.all(LB.map(async b=>{ let ls = [];
+      try{ ls = ((await weekRooster({soort:"collega", code:b.code}, van))[vd] || []).filter(isLes); }catch(e){ if(e.message === "koppeling") throw e; }
+      return {...b, nu: ls.find(l=>l.s<=t && t<l.e), in_vrij: vrij ? ls.filter(l=>l.s < vrij[1] && l.e > vrij[0]) : []}; }));
+    let mentor = null;
+    if(MK){ try{ const ls = (await weekRooster(mkX(), van))[vd] || [], e = echt(ls);
+      mentor = {nu: e.find(l=>l.s<=t && t<l.e), volgende: e.find(l=>l.s>t), wijz: ls.filter(l=>l.vervalt || l.wijziging)}; }catch(e){ if(e.message === "koppeling") throw e; mentor = {fout: e.message}; } }
+    st.nu = {tijd: hm(nu), mijn, bezig, volgende, vrij, bezoek, mentor}; st.fout = "";
+  }catch(e){ st.nuBezig = false; return fout(e); }
+  st.nuBezig = false; if(st.tab === "nu" && !st.sel && !st.kiesIk) tekenNu();
+}
+function bezochtTxt(b){ const l = b.bezocht || []; if(!l.length) return `<span class="vlag nieuw">nog niet bezocht</span>`;
+  const d = new Date(l[l.length-1]+"T12:00"); return `<span class="vlag ok">bezocht ${d.getDate()}/${d.getMonth()+1}</span>`; }
+function bezRij(b, l, wanneer){ const al = (b.bezocht||[]).includes(iso(new Date()));
+  return `<div class="bez"><div class="ava ${l?"bezig":""}" onclick="toonDoc('${esc(b.code)}','${esc(b.naam)}')">${esc(String(b.code).slice(0,4))}</div>
+    <div onclick="toonDoc('${esc(b.code)}','${esc(b.naam)}')"><div class="n">${esc(b.naam)} ${bezochtTxt(b)}</div><div class="w">${l?`${esc(lesTxt(l))} <small>${wanneer||""}</small>`:`<small>geen les</small>`}</div></div>
+    <button class="klein ${al?"ok":""}" onclick="bezocht('${esc(b.code)}')">${al?"✓ Bezocht":"Bezocht"}</button></div>`; }
+function tekenNu(){
+  const d = new Date(), n = st.nu;
+  let h = kop("Nu", `${DAGLANG[d.getDay()]} ${d.getDate()} ${MAAND[d.getMonth()]}${n?" · "+n.tijd:""}`);
+  if(!IK){ $("#app").innerHTML = h + `<div class="kaart"><div class="groot">Wie ben jij?</div><div class="zacht" style="margin:4px 0 6px">Kies één keer jezelf. Dan ziet Lesdesk Rooster je lessen en tussenuren.</div><button class="knop" onclick="st.kiesIk=true;st.ikQ='';st.ikRes=[];teken()">Mezelf kiezen</button></div>` + tabbalk(); return; }
+  if(st.fout) h += `<div class="fout">${esc(st.fout)}</div>`;
+  if(!n){ $("#app").innerHTML = h + `<div class="leeg">Laden…</div>` + tabbalk(); laadNu(); return; }
+  h += n.bezig ? `<div class="antw"><span class="getal">Nu</span><div class="z">${esc(lesTxt(n.bezig))}<small>tot ${esc(n.bezig.eind)}${n.volgende?` · daarna ${esc(n.volgende.start)} ${esc(lesTxt(n.volgende))}`:" · daarna vrij"}</small></div></div>`
+    : n.volgende ? `<div class="antw"><span class="getal">Vrij</span><div class="z">Tussenuur tot ${esc(n.volgende.start)}<small>daarna ${esc(lesTxt(n.volgende))}</small></div></div>`
+    : n.mijn.length ? `<div class="antw"><span class="getal">✓</span><div class="z">Klaar voor vandaag<small>${n.mijn.length} ${n.mijn.length===1?"les":"lessen"} gehad</small></div></div>`
+    : `<div class="antw"><span class="getal">–</span><div class="z">Geen lessen vandaag</div></div>`;
+  if(!LB.length) h += `<div class="kaart"><h3>Lesbezoek</h3><div class="zacht">Kies bij <b>Lesbezoek</b> welke collega's je in de les wilt bezoeken. Hier zie je dan in je tussenuur bij wie je langs kunt.</div><button class="knopzacht" onclick="naarTab('bezoek')">Collega's kiezen</button></div>`;
+  else if(n.vrij){ const t = Date.now()/1000, nuVrij = !n.bezig && n.vrij[0] <= t + 60, fmt = x => hm(new Date(x*1000));
+    const rijen = nuVrij ? [...n.bezoek.filter(b=>b.nu).map(b=>bezRij(b, b.nu, "tot "+b.nu.eind)), ...n.bezoek.filter(b=>!b.nu && b.in_vrij.length).map(b=>bezRij(b, b.in_vrij[0], "vanaf "+b.in_vrij[0].start))]
+                         : n.bezoek.filter(b=>b.in_vrij.length).map(b=>bezRij(b, b.in_vrij[0], b.in_vrij[0].start+"–"+b.in_vrij[0].eind));
+    h += `<div class="kaart"><h3>${nuVrij ? "Nu langs bij" : `In je tussenuur ${fmt(n.vrij[0])}–${fmt(n.vrij[1])}`}</h3>${rijen.length ? rijen.join("") : `<div class="zacht">Niemand van je lijst heeft dan les.</div>`}</div>`;
+  } else h += `<div class="kaart"><h3>Lesbezoek</h3><div class="zacht">Vandaag geen tussenuur meer. Bij <b>Lesbezoek</b> zie je wanneer je deze week langs kunt.</div></div>`;
+  if(MK){ const m = n.mentor || {};
+    h += `<div class="kaart" onclick="naarTab('mentor')"><h3>Mentorklas ${esc(MK.naam)}</h3>${m.fout ? `<div class="zacht">${esc(m.fout)}</div>` :
+      `<div class="groot">${m.nu ? "Nu: " + esc(lesTxt(m.nu)) : m.volgende ? "Nu geen les" : "Klaar voor vandaag"}</div>
+       <div class="zacht">${m.nu ? `${esc(m.nu.docent||"")} · tot ${esc(m.nu.eind)}` : ""}${m.volgende ? `${m.nu?" · ":""}daarna ${esc(m.volgende.start)} ${esc(lesTxt(m.volgende))}` : ""}</div>
+       ${m.wijz && m.wijz.length ? `<div>${m.wijz.map(l=>`<span class="wijz">${esc(l.start)} ${esc((l.vak||"").toUpperCase())}: ${l.vervalt?"vervalt":esc(l.wijziging)}</span> `).join("")}</div>` : ""}`}</div>`; }
+  else h += `<div class="kaart"><h3>Mentorklas</h3><div class="zacht">Kies bij <b>Mentorklas</b> je klas, dan zie je hier waar ze nu zitten.</div></div>`;
+  h += `<button class="knopzacht" onclick="Object.keys(RC).forEach(k=>delete RC[k]);st.nu=null;tekenNu()">↻ Vernieuwen</button>`;
+  $("#app").innerHTML = h + tabbalk();
+}
+function bezocht(code){ const b = LB.find(x=>x.code===code); if(!b) return; const d = iso(new Date()); b.bezocht = b.bezocht || [];
+  b.bezocht.includes(d) ? b.bezocht.splice(b.bezocht.indexOf(d), 1) : (b.bezocht.push(d), b.bezocht.sort()); opslag.zet("lesbezoek", LB);
+  if(st.nu) st.nu.bezoek.forEach(x=>{ if(x.code===code) x.bezocht = b.bezocht; }); teken(); }
+function toonDoc(code, naam){ st.terug = st.sel; toon({soort:"collega", code, naam: naam || String(code).toUpperCase()}, !!st.sel); }
+
+// ---------------------------------------------------------------- Lesbezoek: wie je wilt bezoeken, wanneer dat kan, wie je al bezocht
+function tekenBezoek(){
+  const tel = LB.filter(b=>(b.bezocht||[]).length).length;
+  let h = kop("Lesbezoek", LB.length ? `${tel} van ${LB.length} collega's bezocht` : "Collega's die je in de les wilt bezoeken");
+  h += `<input id="bq" type="search" placeholder="Collega toevoegen: naam of afkorting" oninput="bzZoek(this.value)" autocomplete="off" autocapitalize="off" ${LIJSTEN?"":"disabled"}><div id="bres"></div>`;
+  if(!LB.length) h += `<div class="leeg" style="margin-top:12px">${LIJSTEN?"Nog niemand gekozen. Zoek hierboven een collega.":"Lijsten ophalen uit Zermelo…"}</div>`;
+  else h += `<div class="kaart" style="margin-top:12px">${LB.map(b=>{ const open = st.bzOpen === b.code, k = st.kansen[b.code], vd = iso(new Date());
+    return `<div class="bez"><div class="ava" onclick="toonDoc('${esc(b.code)}','${esc(b.naam)}')">${esc(String(b.code).slice(0,4))}</div>
+      <div onclick="bzKansen('${esc(b.code)}')"><div class="n">${esc(b.naam)} ${bezochtTxt(b)}</div><div class="w"><small>${open?"▾":"▸"} wanneer kan ik langs?</small></div></div>
+      <button class="klein" onclick="bzWeg('${esc(b.code)}')" aria-label="Weghalen">✕</button></div>
+      ${open ? `<div style="padding:0 0 10px 56px">${!IK ? `<div class="zacht">Kies eerst wie je bent (tab Nu).</div>` : !k ? `<div class="zacht">Zoeken…</div>` : k.fout ? `<div class="zacht">${esc(k.fout)}</div>` : !k.lijst.length ? `<div class="zacht">Deze week niet meer: steeds als ${esc(b.naam)} lesgeeft, heb jij ook les.</div>` :
+        k.lijst.map(x=>{ const d = new Date(x.s*1000); return `<div class="kans"><b>${DAG[d.getDay()]} ${d.getDate()} · ${esc(x.start)}</b><span>${esc(lesTxt(x))}</span></div>`; }).join("")}
+        ${(b.bezocht||[]).length ? `<div class="zacht" style="margin-top:6px">Bezocht: ${b.bezocht.map(x=>{ const d = new Date(x+"T12:00"); return d.getDate()+"/"+(d.getMonth()+1); }).join(", ")}</div>` : ""}
+        <button class="knopzacht" onclick="bezocht('${esc(b.code)}')">${(b.bezocht||[]).includes(vd)?"✓ Vandaag bezocht (tik om terug te zetten)":"Vandaag bezocht"}</button></div>` : ""}`; }).join("")}</div>`;
+  $("#app").innerHTML = h + tabbalk();
+}
+function bzZoek(q){ const el = $("#bres"); if(!el) return;
+  const r = q.trim().length >= 2 ? zoekIn(q).filter(x=>x.soort === "collega").slice(0, 8) : [];
+  el.innerHTML = r.length ? `<div class="lijst" style="margin-top:8px">${r.map((x,i)=>`<button class="rij" onclick="bzErbij(${i})"><span class="tag">+</span><b>${esc(x.naam)}</b><span class="x">${esc(x.code)}</span></button>`).join("")}</div>` : "";
+  st.bzRes = r; }
+function bzErbij(i){ const x = st.bzRes[i]; if(!x || LB.some(b=>b.code===x.code)) return; LB.push({code:x.code, naam:`${x.naam} (${String(x.code).toUpperCase()})`, bezocht:[]}); opslag.zet("lesbezoek", LB); st.nu = null; tekenBezoek(); }
+function bzWeg(code){ if(!confirm("Weghalen uit je lijst?")) return; LB = LB.filter(b=>b.code!==code); opslag.zet("lesbezoek", LB); st.nu = null; tekenBezoek(); }
+async function bzKansen(code){
+  st.bzOpen = st.bzOpen === code ? null : code; tekenBezoek(); if(!st.bzOpen || !IK) return;
+  const van = maandag(new Date()), t = Date.now()/1000;
+  try{ const [mijn, hun] = await Promise.all([weekRooster(IK, van), weekRooster({soort:"collega", code}, van)]);
+    const lijst = [];
+    Object.keys(hun).sort().forEach(dag=>(hun[dag]||[]).filter(isLes).forEach(l=>{ if(l.e < t) return;
+      if(!echt(mijn[dag]).some(m=>m.s < l.e && m.e > l.s)) lijst.push(l); }));
+    st.kansen[code] = {lijst};
+  }catch(e){ if(e.message === "koppeling") return fout(e); st.kansen[code] = {fout: e.message}; }
+  if(st.tab === "bezoek") tekenBezoek(); }
+
+// ---------------------------------------------------------------- Mentorklas
+function tekenMentorKies(){
+  const r = st.mkQ.trim().length >= 2 ? zoekIn(st.mkQ).filter(x=>x.soort === "klas").slice(0, 12) : [];
+  $("#app").innerHTML = kop("Mentorklas", "Kies één keer je mentorklas") + `<input id="mq" type="search" placeholder="Klas, bijv. EB2F" value="${esc(st.mkQ)}" oninput="st.mkQ=this.value;tekenMentorKies();const i=$('#mq');i.focus();i.setSelectionRange(i.value.length,i.value.length)" autocomplete="off" autocapitalize="off" ${LIJSTEN?"":"disabled"}>
+    ${r.length ? `<div class="lijst" style="margin-top:8px">${r.map((x,i)=>`<button class="rij" onclick='kiesMk(${JSON.stringify({code:x.code, naam:x.naam, extra:x.extra})})'><span class="tag">klas</span><b>${esc(x.naam)}</b><span class="x">${esc(x.extra)}</span></button>`).join("")}</div>` : LIJSTEN ? "" : `<div class="leeg" style="margin-top:12px">Lijsten ophalen uit Zermelo…</div>`}` + tabbalk();
+}
+function kiesMk(x){ MK = x; opslag.zet("mentorklas", MK); st.mkLln = null; st.nu = null; toon(mkX()); }
+function mentorKop(){
+  const w = []; if(st.rooster) Object.keys(st.rooster).sort().forEach(dag=>(st.rooster[dag]||[]).forEach(l=>{ if(l.vervalt || l.wijziging){ const d = new Date(l.s*1000); w.push(`${DAG[d.getDay()]} ${esc(l.start)} ${esc((l.vak||"").toUpperCase())} ${l.vervalt?"vervalt":esc(l.wijziging)}`); } }));
+  return kop(`Mentorklas ${MK.naam}`, !st.rooster ? "Rooster laden…" : w.length ? `Deze week ${w.length} ${w.length===1?"wijziging":"wijzigingen"}: ${w.slice(0,4).join(" · ")}${w.length>4?" …":""}` : "Deze week geen uitval of wijzigingen");
+}
+async function mentorLln(){
+  // de leerlingen van je mentorklas (als Zermelo dat vrijgeeft), om hun rooster te openen
+  if(st.mkLln !== null) return; st.mkLln = [];
+  try{ const ids = await schooljaren();
+    const r = await perJaar(ids, "studentsindepartments", {fields:"student,firstName,prefix,lastName,mainGroup"});
+    st.mkLln = r.filter(x=>norm(x.mainGroup) === norm(MK.naam)).map(x=>({code:String(x.student), naam:[x.firstName,x.prefix,x.lastName].filter(Boolean).join(" ")})).sort((a,b)=>a.naam.localeCompare(b.naam,"nl"));
+  }catch(e){ st.mkLln = []; }
+  if(st.tab === "mentor" && st.sel && st.sel.soort === "klas") tekenRooster();
+}
+function mentorNamen(){ mentorLln(); const n = st.mkLln || []; if(!n.length) return "";
+  return `<div class="kop">Leerlingen (${n.length}) · tik voor hun rooster</div><div class="namen">${n.map((x,i)=>`<button onclick="st.terug=st.sel;toon({soort:'leerling',code:st.mkLln[${i}].code,naam:st.mkLln[${i}].naam},true)"><b>${esc(x.naam.split(" ")[0])}</b> ${esc(x.naam.split(" ").slice(1).join(" "))}</button>`).join("")}</div>`; }
+
 // ---------------------------------------------------------------- schermen
 function fout(e){
   if(e && e.message === "koppeling"){ opslag.weg("koppeling"); K = null; return setup("De koppeling met Zermelo is verlopen. Koppel opnieuw."); }
@@ -296,21 +457,25 @@ function tekenIkLijst(){
   el.innerHTML = st.ikRes.length ? `<div class="lijst" style="margin-top:10px">${st.ikRes.map((x,i)=>`<button class="rij" onclick="kiesIk(${i})"><span class="tag">${esc(x.soort==="collega"?"docent":x.soort)}</span><b>${esc(x.naam)}</b><span class="x">${esc(x.code)}</span></button>`).join("")}</div>`
     : st.ikQ.trim().length >= 2 && LIJSTEN ? `<div class="leeg" style="margin-top:10px">Niets gevonden</div>` : "";
 }
-function kiesIk(i){ const x = st.ikRes[i]; if(!x) return; IK = {soort:x.soort, code:x.code, naam:x.naam}; opslag.zet("ik", IK); st.kiesIk = false; mijnKlassenLaden(); toon(IK); }
+function kiesIk(i){ const x = st.ikRes[i]; if(!x) return; IK = {soort:x.soort, code:x.code, naam:x.naam}; opslag.zet("ik", IK); st.kiesIk = false; mijnKlassenLaden(); st.nu = null;
+  if(st.tab === "rooster") toon(IK); else teken(); }
 function teken(){
   if(!K) return setup();
   if(st.kiesIk) return tekenKiesIk();
   if(st.sel) return tekenRooster();
+  if(st.tab === "nu") return tekenNu();
+  if(st.tab === "bezoek") return tekenBezoek();
+  if(st.tab === "mentor"){ if(MK) return toon(mkX()); return tekenMentorKies(); }
   if(st.q.trim().length < 2) st.res = [];
   const laden = !LIJSTEN;
-  $("#app").innerHTML = `<h1>Rooster <button class="klein ik" onclick="mijnRooster()">Mijn rooster</button></h1>
+  $("#app").innerHTML = kop("Rooster", "Zoek een leerling, collega, klas of lokaal", ` <button class="klein ik" style="margin-left:auto;font-size:14px" onclick="mijnRooster()">Mijn rooster</button>`) + `
     <input id="q" type="search" placeholder="Naam, docentcode, klas of lokaal" value="${esc(st.q)}" oninput="zoek(this.value)" autocomplete="off" autocapitalize="off" ${laden?"disabled":""}>
     ${favsHtml()}
     <div id="res"></div>
     ${st.mijnKlassen.length && !st.q ? `<div class="kop">Mijn klassen</div><div class="chips" style="padding-top:4px">${st.mijnKlassen.map((k,i)=>`<button class="chip" onclick="toon(st.mijnKlassen[${i}])">${esc(k.naam)}</button>`).join("")}</div>` : ""}
     ${laden ? `<div class="leeg" style="margin-top:12px">Lijsten ophalen uit Zermelo…</div>` : ""}
     ${st.fout ? `<div class="fout">${esc(st.fout)}</div>` : ""}
-    <div class="voet">${IK?`Mijn rooster: ${esc(IK.naam)} · <a href="#" onclick="IK=null;opslag.weg('ik');mijnRooster();return false">wijzigen</a><br>`:""}<a href="#" onclick="ververs();return false">Lijsten verversen</a> &nbsp;·&nbsp; <a href="#" onclick="ontkoppel();return false">Ontkoppelen</a></div>`;
+    <div class="voet">${IK?`Mijn rooster: ${esc(IK.naam)} · <a href="#" onclick="IK=null;opslag.weg('ik');mijnRooster();return false">wijzigen</a><br>`:""}<a href="#" onclick="ververs();return false">Lijsten verversen</a> &nbsp;·&nbsp; <a href="#" onclick="ontkoppel();return false">Ontkoppelen</a></div>` + tabbalk();
   tekenLijst();
 }
 function favsHtml(){
@@ -328,7 +493,7 @@ function tekenLijst(){
 }
 async function ververs(){ LIJSTEN = null; teken(); try{ await lijsten(true); }catch(e){ return fout(e); } teken(); }
 function ontkoppel(){ opslag.weg("koppeling"); opslag.weg("lijsten"); opslag.weg("ik"); opslag.weg("mijnklassen"); opslag.weg("infovelden"); opslag.weg("geenlive"); IK = null; st.mijnKlassen = []; K = null; LIJSTEN = null; setup(); }
-function toon(x){ st.sel = x; st.van = maandag(new Date()); const n = new Date(); st.dag = (n.getDay()===0||n.getDay()===6) ? 0 : n.getDay()-1; laad(); }
+function toon(x, zelfdeWeek){ st.sel = x; if(!zelfdeWeek || !st.van){ st.van = maandag(new Date()); const n = new Date(); st.dag = (n.getDay()===0||n.getDay()===6) ? 0 : n.getDay()-1; } else if(!zelfdeWeek) st.terug = null; laad(); }
 async function laad(){
   st.rooster = null; st.fout = ""; tekenRooster();
   try{ st.rooster = await rooster(st.sel, st.van); }
@@ -346,12 +511,15 @@ function tekenRooster(){
   const x = st.sel, vandaag = iso(new Date()), nu = Date.now()/1000;
   const dagen = [...Array(5).keys()].map(i=>{ const d = new Date(st.van); d.setDate(d.getDate()+i); return d; });
   const dag = dagen[st.dag], lessen = st.rooster ? (st.rooster[iso(dag)] || []) : null;
-  $("#app").innerHTML = `<div class="wie"><button class="klein" onclick="st.sel=null;teken()">‹ Zoeken</button><h2>${esc(x.naam||x.code)}</h2>
-      ${x.soort!=="ik"?`<button class="ster ${isFav(x)?"on":""}" onclick="wisselFav()" aria-label="Favoriet">${isFav(x)?"★":"☆"}</button>`:""}</div>
+  const mentorZicht = st.tab === "mentor" && MK && x.soort === "klas" && String(x.code) === String(MK.code) && !st.terug;
+  const terug = st.terug ? `<button class="klein" onclick="const t=st.terug;st.terug=null;toon(t,true)">‹ ${esc(st.terug.naam||st.terug.code)}</button>`
+    : `<button class="klein" onclick="st.sel=null;teken()">‹ ${st.tab==="nu"?"Nu":st.tab==="bezoek"?"Lesbezoek":"Zoeken"}</button>`;
+  $("#app").innerHTML = (mentorZicht ? mentorKop() : "") + `<div class="wie">${mentorZicht ? `<span style="flex:1"></span><button class="klein" onclick="MK=null;opslag.weg('mentorklas');st.sel=null;st.mkQ='';teken()">Andere klas</button>` : `${terug}<h2>${esc(x.naam||x.code)}</h2>`}
+      ${x.soort!=="ik" && !mentorZicht?`<button class="ster ${isFav(x)?"on":""}" onclick="wisselFav()" aria-label="Favoriet">${isFav(x)?"★":"☆"}</button>`:""}</div>
     <div class="dagen"><button class="pijl" onclick="week(-1)" aria-label="Vorige week">‹</button>${dagen.map((d,i)=>`<button class="${i===st.dag?"on":""} ${iso(d)===vandaag?"vandaag":""}" onclick="st.dag=${i};tekenRooster()">${DAG[d.getDay()]}<br>${d.getDate()}</button>`).join("")}<button class="pijl" onclick="week(1)" aria-label="Volgende week">›</button></div>
     ${st.fout ? `<div class="fout">${esc(st.fout)}</div>` : ""}
     ${lessen === null ? `<div class="leeg">Laden…</div>` : !lessen.length ? (st.fout ? "" : `<div class="leeg">Geen lessen op ${DAG[dag.getDay()]} ${dag.getDate()}</div>`) :
-      ordenen(x, lessen).map(l=>l.keuze ? keuzeHtml(l, nu) : lesHtml(l, nu)).join("")}`;
+      ordenen(x, lessen).map(l=>l.keuze ? keuzeHtml(l, nu) : lesHtml(l, nu)).join("")}` + (mentorZicht ? mentorNamen() : "") + tabbalk();
 }
 function infTekst(x){
   if(x.veld === "onlineLocationUrl" || /^https?:\/\/\S+$/.test(x.tekst)) return `<a href="${esc(x.tekst)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open de online les</a>`;
@@ -360,7 +528,7 @@ function infTekst(x){
 function lesHtml(l, nu){
   const inf = l.info || [];
   return `<div class="les ${l.vervalt?"weg":""} ${l.s<=nu&&nu<l.e?"nu":""} ${inf.length?"heeft":""}" ${inf.length?`onclick="this.classList.toggle('open')"`:""}><div class="t">${esc(l.start)}<small>${esc(l.eind)}</small></div>
-    <div><div class="w">${esc(l.vak.toUpperCase())} ${esc(l.groep)}${l.uur?` <span class="uur">${esc(l.uur)}e uur</span>`:""}</div><div class="d">${[l.lokaal, l.docent].filter(Boolean).map(esc).join(" · ")}</div>
+    <div><div class="w">${esc(l.vak.toUpperCase())} ${esc(l.groep)}${l.uur?` <span class="uur">${esc(l.uur)}e uur</span>`:""}</div><div class="d">${esc(l.lokaal||"")}</div>${l.docent && st.sel && st.sel.soort !== "collega" ? `<div>${l.docent.split(/[,\s]+/).filter(Boolean).map(c=>`<button class="doc" onclick="event.stopPropagation();toonDoc('${esc(c)}')">${esc(c)}</button>`).join("")}</div>` : l.docent && st.sel && st.sel.soort === "collega" ? "" : ""}
     ${l.vervalt?`<span class="wijz">vervalt</span>`:l.wijziging?`<span class="wijz">${esc(l.wijziging)}</span>`:""}
     ${inf.length?`<div class="inf">${inf.map(x=>`<b>${esc(x.naam)}</b><div class="tx">${infTekst(x)}</div>`).join("")}${inf.some(x=>x.tekst.length>80)?`<span class="infmeer">Tik voor alles</span>`:""}</div>`:""}</div></div>`;
 }
@@ -392,6 +560,8 @@ function keuzeHtml(b, nu){
 }
 function wisselKeuze(k){ KEUZE_OPEN.has(k) ? KEUZE_OPEN.delete(k) : KEUZE_OPEN.add(k); tekenRooster(); }
 start();
+setInterval(()=>{ if(K && st.tab === "nu" && !st.sel && !st.kiesIk && !document.hidden){ laadNu(); } }, 60000);
+document.addEventListener("visibilitychange", ()=>{ if(K && !document.hidden && st.tab === "nu" && !st.sel && !st.kiesIk) laadNu(); });
 </script>
 </body>
 </html>
